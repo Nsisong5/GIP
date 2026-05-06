@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-12 px-4">
+    <div class="mb-8">
+        <div class="flex justify-between text-xs text-gray-500 mb-2">
+            <span>Step 1 of 4</span>
+            <span>Traffic Signals</span>
+        </div>
+        <div class="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
+            <div class="h-full bg-blue-600 rounded-full" style="width: 25%"></div>
+        </div>
+    </div>
+
+    <h1 class="text-4xl font-bold mb-4">Traffic Signals</h1>
+    <p class="text-gray-600 mb-12">Tell us about the visitors coming to your product. Estimates are fine.</p>
+
+    <form action="/assessment/step/1" method="POST" class="space-y-12">
+        <div class="space-y-4">
+            <div class="flex justify-between items-center">
+                <label class="font-bold">Monthly Visitors</label>
+                <input type="number" id="monthly_visitors_num" name="monthly_visitors" class="w-24 px-3 py-1 border border-gray-300 rounded text-center font-bold text-blue-600" value="0">
+            </div>
+            <input type="range" id="monthly_visitors_range" min="0" max="50000" step="100" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600" value="0">
+        </div>
+
+        <div class="space-y-4">
+            <div class="flex justify-between items-center">
+                <label class="font-bold">Organic Traffic (%)</label>
+                <input type="number" id="traffic_source_organic_num" name="traffic_source_organic" class="w-24 px-3 py-1 border border-gray-300 rounded text-center font-bold text-blue-600" value="0">
+            </div>
+            <input type="range" id="traffic_source_organic_range" min="0" max="100" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600" value="0">
+        </div>
+
+        <div class="space-y-4">
+            <div class="flex justify-between items-center">
+                <label class="font-bold">Referral Traffic (%)</label>
+                <input type="number" id="traffic_source_referral_num" name="traffic_source_referral" class="w-24 px-3 py-1 border border-gray-300 rounded text-center font-bold text-blue-600" value="0">
+            </div>
+            <input type="range" id="traffic_source_referral_range" min="0" max="100" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600" value="0">
+        </div>
+
+        <div class="flex justify-between items-center pt-8 border-t border-gray-100">
+            <span class="text-gray-300 font-bold cursor-not-allowed">&larr; Back</span>
+            <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 transition">Continue &rarr;</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof syncInput === 'function') {
+            syncInput('monthly_visitors_range', 'monthly_visitors_num');
+            syncInput('traffic_source_organic_range', 'traffic_source_organic_num');
+            syncInput('traffic_source_referral_range', 'traffic_source_referral_num');
+        }
+    });
+</script>
+{% endblock %}

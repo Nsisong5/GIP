@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-12 px-4">
+    <div class="mb-8">
+        <div class="flex justify-between text-xs text-gray-500 mb-2">
+            <span>Step 4 of 4</span>
+            <span>Qualitative Signals</span>
+        </div>
+        <div class="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
+            <div class="h-full bg-blue-600 rounded-full" style="width: 100%"></div>
+        </div>
+    </div>
+
+    <h1 class="text-4xl font-bold mb-4">Qualitative Signals</h1>
+    <p class="text-gray-600 mb-12">Three honest questions about how your product is performing.</p>
+
+    <form action="/assessment/step/4" method="POST" class="space-y-12">
+        <div class="space-y-8">
+            <div class="space-y-4">
+                <label class="font-bold block">Do your users come back regularly without being prompted?</label>
+                <div class="grid grid-cols-3 gap-4">
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="users_return_regularly" value="2" class="hidden">
+                        <span class="font-bold">Yes</span>
+                    </label>
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="users_return_regularly" value="1" class="hidden">
+                        <span class="font-bold">Somewhat</span>
+                    </label>
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="users_return_regularly" value="0" class="hidden">
+                        <span class="font-bold">No</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <label class="font-bold block">Are people discovering you through word of mouth or organic sharing?</label>
+                <div class="grid grid-cols-3 gap-4">
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="organic_word_of_mouth" value="2" class="hidden">
+                        <span class="font-bold">Yes</span>
+                    </label>
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="organic_word_of_mouth" value="1" class="hidden">
+                        <span class="font-bold">Somewhat</span>
+                    </label>
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="organic_word_of_mouth" value="0" class="hidden">
+                        <span class="font-bold">No</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <label class="font-bold block">Do you personally feel confident that your product solves a real problem for a specific person?</label>
+                <div class="grid grid-cols-3 gap-4">
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="founder_confidence" value="2" class="hidden">
+                        <span class="font-bold">Yes</span>
+                    </label>
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="founder_confidence" value="1" class="hidden">
+                        <span class="font-bold">Somewhat</span>
+                    </label>
+                    <label class="flex items-center justify-center border border-gray-300 p-4 rounded-lg cursor-pointer hover:bg-gray-50 has-[:checked]:bg-blue-50 has-[:checked]:border-blue-600">
+                        <input type="radio" name="founder_confidence" value="0" class="hidden">
+                        <span class="font-bold">No</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-8 pt-8 border-t border-gray-100">
+            <div>
+                <label class="font-bold block mb-2">Business Category</label>
+                <select name="business_category" class="w-full px-4 py-3 border border-gray-300 rounded-md outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="SaaS">SaaS</option>
+                    <option value="E-commerce">E-commerce</option>
+                    <option value="Marketplace">Marketplace</option>
+                    <option value="Agency/Services">Agency/Services</option>
+                    <option value="Content/Media">Content/Media</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div>
+                <label class="font-bold block mb-2">Product Stage</label>
+                <select name="product_stage" class="w-full px-4 py-3 border border-gray-300 rounded-md outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="Pre-revenue">Pre-revenue</option>
+                    <option value="Early revenue (<$1k/mo)">Early revenue (<$1k/mo)</option>
+                    <option value="Growing ($1k–$10k/mo)">Growing ($1k–$10k/mo)</option>
+                    <option value="Scaling ($10k+/mo)">Scaling ($10k+/mo)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-8 border-t border-gray-100">
+            <a href="/assessment/step/3" class="text-blue-600 font-bold hover:underline">&larr; Back</a>
+            <button type="submit" class="bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition">Submit Assessment</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

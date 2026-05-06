@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-12 px-4">
+    <div class="mb-8">
+        <div class="flex justify-between text-xs text-gray-500 mb-2">
+            <span>Step 2 of 4</span>
+            <span>Conversion Signals</span>
+        </div>
+        <div class="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
+            <div class="h-full bg-blue-600 rounded-full" style="width: 50%"></div>
+        </div>
+    </div>
+
+    <h1 class="text-4xl font-bold mb-4">Conversion Signals</h1>
+    <p class="text-gray-600 mb-12">These three rates define how well your funnel converts attention into paying customers. Use your best estimate.</p>
+
+    <form action="/assessment/step/2" method="POST" class="space-y-12">
+        <div class="space-y-4">
+            <div class="flex justify-between items-center">
+                <div>
+                    <label class="font-bold block">Visitor-to-Signup Rate (%)</label>
+                    <p class="text-xs text-gray-500">Out of every 100 visitors, how many sign up? SaaS average: 2–5%.</p>
+                </div>
+                <input type="number" id="v2s_num" name="visitor_to_signup_rate" class="w-24 px-3 py-1 border border-gray-300 rounded text-center font-bold text-blue-600" value="0">
+            </div>
+            <input type="range" id="v2s_range" min="0" max="30" step="0.1" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600" value="0">
+        </div>
+
+        <div class="space-y-4">
+            <div class="flex justify-between items-center">
+                <div>
+                    <label class="font-bold block">Signup-to-Activation Rate (%)</label>
+                    <p class="text-xs text-gray-500">Of those who sign up, how many become active users? SaaS average: 20–30%.</p>
+                </div>
+                <input type="number" id="s2a_num" name="signup_to_activation_rate" class="w-24 px-3 py-1 border border-gray-300 rounded text-center font-bold text-blue-600" value="0">
+            </div>
+            <input type="range" id="s2a_range" min="0" max="100" step="0.5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600" value="0">
+        </div>
+
+        <div class="space-y-4">
+            <div class="flex justify-between items-center">
+                <div>
+                    <label class="font-bold block">Activation-to-Paid Rate (%)</label>
+                    <p class="text-xs text-gray-500">Of active users, how many convert to paying customers? SaaS average: 5–15%.</p>
+                </div>
+                <input type="number" id="a2p_num" name="activation_to_paid_rate" class="w-24 px-3 py-1 border border-gray-300 rounded text-center font-bold text-blue-600" value="0">
+            </div>
+            <input type="range" id="a2p_range" min="0" max="100" step="0.5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600" value="0">
+        </div>
+
+        <div class="flex justify-between items-center pt-8 border-t border-gray-100">
+            <a href="/assessment/step/1" class="text-blue-600 font-bold hover:underline">&larr; Back</a>
+            <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 transition">Continue &rarr;</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof syncInput === 'function') {
+            syncInput('v2s_range', 'v2s_num');
+            syncInput('s2a_range', 's2a_num');
+            syncInput('a2p_range', 'a2p_num');
+        }
+    });
+</script>
+{% endblock %}

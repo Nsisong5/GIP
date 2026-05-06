@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-12 px-4">
+    <div class="mb-8">
+        <div class="flex justify-between text-xs text-gray-500 mb-2">
+            <span>Step 3 of 4</span>
+            <span>Revenue Signals</span>
+        </div>
+        <div class="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
+            <div class="h-full bg-blue-600 rounded-full" style="width: 75%"></div>
+        </div>
+    </div>
+
+    <h1 class="text-4xl font-bold mb-4">Revenue Signals</h1>
+    <p class="text-gray-600 mb-12">Your unit economics. Rough estimates are completely valid at this stage.</p>
+
+    <form action="/assessment/step/3" method="POST" class="space-y-8">
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-6">
+            <div>
+                <label class="font-bold block mb-1">Estimated Customer Lifetime Value (USD)</label>
+                <p class="text-xs text-gray-500 mb-2">Total revenue you expect from one customer over their lifetime with you.</p>
+                <input type="number" name="estimated_ltv" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. 500">
+            </div>
+            
+            <div>
+                <label class="font-bold block mb-1">Estimated Customer Acquisition Cost (USD)</label>
+                <p class="text-xs text-gray-500 mb-2">How much it currently costs you to acquire one paying customer through any channel.</p>
+                <input type="number" name="estimated_cac" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. 100">
+            </div>
+
+            <div>
+                <label class="font-bold block mb-1">Current Monthly Revenue (USD)</label>
+                <input type="number" name="monthly_revenue" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. 2000">
+            </div>
+
+            <div>
+                <label class="font-bold block mb-1">Current Monthly Ad Spend (USD)</label>
+                <p class="text-xs text-gray-500 mb-2">Enter 0 if you are not running paid ads.</p>
+                <input type="number" name="current_ad_spend" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" value="0">
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-8 border-t border-gray-100">
+            <a href="/assessment/step/2" class="text-blue-600 font-bold hover:underline">&larr; Back</a>
+            <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 transition">Continue &rarr;</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

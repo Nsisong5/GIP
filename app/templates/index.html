@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 pt-24 pb-12 text-center">
+    <span class="inline-block text-blue-600 font-semibold text-sm mb-4">For bootstrapped founders</span>
+    <h1 class="text-5xl md:text-7xl font-bold mb-8">Know exactly when to run paid ads.</h1>
+    <p class="text-xl text-gray-600 mb-12 leading-relaxed">
+        Enter your business data. Get a clear decision — not a score, not a dashboard. A decision. With a plan you can execute tomorrow.
+    </p>
+    <a href="/auth/register" class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-blue-700 transition shadow-lg inline-block">
+        Run Your Assessment — Free
+    </a>
+    <p class="mt-4 text-sm text-gray-500 italic">No credit card. 10 minutes.</p>
+
+    <div class="grid md:grid-cols-3 gap-8 mt-32 text-left">
+        <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+            <div class="text-blue-600 font-bold mb-2">1. Enter your data</div>
+            <p class="text-sm text-gray-600">Traffic, conversion rates, revenue — exact numbers or best estimates.</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+            <div class="text-blue-600 font-bold mb-2">2. Get classified</div>
+            <p class="text-sm text-gray-600">Your data maps to one of five growth states, with a clear decision.</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
+            <div class="text-blue-600 font-bold mb-2">3. Run your experiment</div>
+            <p class="text-sm text-gray-600">A specific action and a scenario simulation — yours to execute.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

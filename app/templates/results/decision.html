@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-12">
+    <!-- STATE BANNER -->
+    {% set banner_class = "" %}
+    {% if result.growth_state == 1 %}{% set banner_class = "bg-gray-50 border-gray-200 text-gray-900" %}
+    {% elif result.growth_state == 2 %}{% set banner_class = "bg-blue-50 border-blue-200 text-blue-900" %}
+    {% elif result.growth_state == 3 %}{% set banner_class = "bg-amber-50 border-amber-200 text-amber-900" %}
+    {% elif result.growth_state == 4 %}{% set banner_class = "bg-green-50 border-green-200 text-green-900" %}
+    {% elif result.growth_state == 5 %}{% set banner_class = "bg-red-50 border-red-200 text-red-900" %}
+    {% endif %}
+
+    <div class="rounded-3xl border p-8 mb-12 {{ banner_class }}">
+        <div class="text-xs font-bold uppercase tracking-widest mb-2 opacity-60">Your Growth State</div>
+        <h1 class="text-4xl font-bold mb-4">{{ result.growth_state_label }}</h1>
+        <p class="text-lg leading-relaxed opacity-80">{{ output.description }}</p>
+    </div>
+
+    <!-- SCORE ROW -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white rounded-xl border border-gray-200 p-6 text-center shadow-sm">
+            <div class="text-xs font-bold text-gray-400 uppercase mb-4">Signal Strength</div>
+            <div class="text-3xl font-bold text-gray-900 mb-1">{{ sss }}%</div>
+            <div class="text-[10px] text-gray-400 uppercase tracking-tight">Do people want this?</div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6 text-center shadow-sm">
+            <div class="text-xs font-bold text-gray-400 uppercase mb-4">Economic Viability</div>
+            <div class="text-3xl font-bold text-gray-900 mb-1">{{ evs }}%</div>
+            <div class="text-[10px] text-gray-400 uppercase tracking-tight">Can this make money?</div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6 text-center shadow-sm">
+            <div class="text-xs font-bold text-gray-400 uppercase mb-4">Data Confidence</div>
+            <div class="text-3xl font-bold text-gray-900 mb-1">{{ dcs }}%</div>
+            <div class="text-[10px] text-gray-400 uppercase tracking-tight">How reliable is this?</div>
+        </div>
+    </div>
+
+    <!-- DECISION BLOCK -->
+    <div class="bg-gray-900 text-white rounded-2xl p-10 mb-12 shadow-2xl">
+        <div class="text-xs font-bold text-gray-400 uppercase mb-4 tracking-widest">The Decision</div>
+        <div class="text-3xl font-bold">{{ output.decision }}</div>
+    </div>
+
+    <!-- PRIORITY ACTION BLOCK -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-10 mb-8 shadow-sm">
+        <div class="text-xs font-bold text-blue-600 uppercase mb-4 tracking-widest">Do This Next</div>
+        <div class="text-gray-700 leading-relaxed text-lg">{{ output.priority_action }}</div>
+    </div>
+
+    <!-- RISK FRAMING BLOCK -->
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-10 mb-12 shadow-sm">
+        <div class="text-xs font-bold text-amber-700 uppercase mb-4 tracking-widest">Risk if Ignored</div>
+        <div class="text-amber-800 leading-relaxed">{{ output.risk_framing }}</div>
+    </div>
+
+    <!-- EXPERIMENT SPEC BLOCK -->
+    {% if output.experiment_spec %}
+    <div class="bg-white rounded-2xl border border-gray-200 p-10 mb-12 shadow-sm">
+        <div class="text-xs font-bold text-gray-400 uppercase mb-8 tracking-widest">Your Experiment Specification</div>
+        <div class="space-y-6">
+            <div class="flex">
+                <div class="text-gray-400 text-sm font-bold w-32 flex-shrink-0 uppercase tracking-tight">Action</div>
+                <div class="text-gray-700 text-sm font-medium">{{ output.experiment_spec.action }}</div>
+            </div>
+            <div class="flex">
+                <div class="text-gray-400 text-sm font-bold w-32 flex-shrink-0 uppercase tracking-tight">Success</div>
+                <div class="text-gray-700 text-sm font-medium">{{ output.experiment_spec.success_criterion }}</div>
+            </div>
+            <div class="flex">
+                <div class="text-gray-400 text-sm font-bold w-32 flex-shrink-0 uppercase tracking-tight">Timeline</div>
+                <div class="text-gray-700 text-sm font-medium">{{ output.experiment_spec.timeline }}</div>
+            </div>
+            <div class="flex">
+                <div class="text-gray-400 text-sm font-bold w-32 flex-shrink-0 uppercase tracking-tight">Stop if</div>
+                <div class="text-red-600 text-sm font-bold uppercase">{{ output.experiment_spec.kill_criterion }}</div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- BOTTOM CTA -->
+    <div class="flex flex-col items-center space-y-6 pt-12 border-t border-gray-100">
+        {% if result.growth_state != 1 %}
+            <a href="/assessment/simulate/{{ result.id }}" class="bg-blue-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-blue-700 transition shadow-lg">
+                Run Scenario Simulation &rarr;
+            </a>
+        {% endif %}
+        <a href="/assessment/step/1" class="text-gray-500 font-bold hover:text-blue-600 transition">
+            &larr; Run a new assessment
+        </a>
+    </div>
+</div>
+{% endblock %}
